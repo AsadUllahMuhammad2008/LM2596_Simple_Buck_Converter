@@ -83,17 +83,22 @@ These are **IC-family datasheet characteristics,** not a guarantee that this PCB
 Filenames may vary by revision. Open the project from its native KiCad project file where available so that the schematic, PCB, symbol libraries, and footprint libraries remain associated correctly.
 
 ## Component selection checklist
+
 Before ordering components or fabricating the PCB, confirm the actual BOM and verify:
-Item	What to verify
-LM2596	Exact suffix (fixed or adjustable), package, pinout, and genuine device source
-Input capacitor	Capacitance, voltage rating, ripple-current rating, polarity, and footprint
-Output capacitor	Capacitance, voltage rating, ESR, ripple-current rating, polarity, and footprint
-Inductor	Inductance, saturation current, RMS current, DCR, and package/footprint
-Catch diode	Schottky/fast-recovery suitability, reverse-voltage rating, average/peak current, and thermal rating
-Feedback network	Correct values and connection for the exact regulator variant
-PCB	Copper thickness, trace width, switching-current loop area, clearances, thermal path, and connector ratings
+
+|Item  |  What to verify|
+|------|----------------|
+|LM2596  |  Exact suffix (fixed or adjustable), package, pinout, and genuine device source|
+|Input capacitor  |  Capacitance, voltage rating, ripple-current rating, polarity, and footprint|
+|Output capacitor  |  Capacitance, voltage rating, ESR, ripple-current rating, polarity, and footprint|
+|Inductor  |  Inductance, saturation current, RMS current, DCR, and package/footprint|
+|Catch diode  |  Schottky/fast-recovery suitability, reverse-voltage rating, average/peak current, and thermal rating|
+|Feedback network  |  Correct values and connection for the exact regulator variant|
+|PCB  |  Copper thickness, trace width, switching-current loop area, clearances, thermal path, and connector ratings|
+
 Do not choose a component only because its nominal value matches a reference design. Verify it against the intended input, output, load, and thermal conditions.
-Recommended design verification
+
+## Recommended design verification
 Perform and record the following checks before treating the board as a working power supply:
 1. Run KiCad Electrical Rules Checker (ERC) on the schematic.
 2. Run the PCB Design Rules Checker (DRC), inspect all warnings, and document any intentional exceptions.
