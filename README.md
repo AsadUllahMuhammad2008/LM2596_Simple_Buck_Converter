@@ -51,7 +51,7 @@ The Texas Instruments LM2596 datasheet describes a 150 kHz fixed-frequency regul
 
 For an ideal buck converter operating in continuous-conduction mode, the approximate duty ratio is:
 
-D = Vout / Vin
+**D = Vout / Vin**
 
 This ideal relationship is useful for understanding the topology. Real component drops, switching losses, ripple, load current, and control limits affect the actual output.
 
@@ -101,16 +101,24 @@ LM2596_Simple_Buck_Converter/
 |    |    └── simple buck converter-job.gbrjob
 └── README.md
 ```
-The exact filenames and subfolders may evolve as the project is updated. Open the native KiCad project from the KiCad/ directory when editing the design.
-Design and verification workflow
-1. Open the KiCad project and inspect the schematic and selected component variants.
-2. Run the Electrical Rules Checker (ERC) and review every warning/error in context.
-3. Update the PCB from the schematic and inspect footprints, pin mapping, clearances, track widths, copper zones, and board outline.
-4. Run the Design Rules Checker (DRC). Resolve all unintended violations; document any intentional exceptions.
-5. Generate the manufacturing outputs from the final PCB revision.
-6. Review the Gerber layers and drill files in a Gerber viewer before sending them for fabrication.
+
+## Design and verification workflow
+
+**1.** Open the KiCad project and inspect the schematic and selected component variants.
+
+**2.** Run the Electrical Rules Checker (ERC) and review every warning/error in context.
+
+**3.** Update the PCB from the schematic and inspect footprints, pin mapping, clearances, track widths, copper zones, and board outline.
+
+**4.** Run the Design Rules Checker (DRC). Resolve all unintended violations; document any intentional exceptions.
+
+**5.** Generate the manufacturing outputs from the final PCB revision.
+
+**6.** Review the Gerber layers and drill files in a Gerber viewer before sending them for fabrication.
+
 ERC and DRC reports are evidence of design checks, not proof of electrical performance. A clean DRC does not verify output regulation, thermal behaviour, efficiency, or load capability.
-Manufacturing and hardware validation
+
+## Manufacturing and hardware validation
 Before fabrication, confirm that the Gerber set contains the required copper, solder-mask, silkscreen, board-outline, and drill data for the intended manufacturer. Check that the drill files align with the pads and that the board outline is closed.
 
 After assembly, use a current-limited DC bench supply and follow a controlled test sequence:
