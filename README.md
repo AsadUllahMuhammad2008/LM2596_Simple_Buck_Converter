@@ -119,9 +119,11 @@ LM2596_Simple_Buck_Converter/
 ERC and DRC reports are evidence of design checks, not proof of electrical performance. A clean DRC does not verify output regulation, thermal behaviour, efficiency, or load capability.
 
 ## Manufacturing and hardware validation
+
 Before fabrication, confirm that the Gerber set contains the required copper, solder-mask, silkscreen, board-outline, and drill data for the intended manufacturer. Check that the drill files align with the pads and that the board outline is closed.
 
 After assembly, use a current-limited DC bench supply and follow a controlled test sequence:
+
 - Inspect component orientation, solder joints, connector polarity, and the regulator/diode/inductor footprints.
 - Check input-to-ground and output-to-ground for unintended shorts before applying power.
 - Start with a conservative, current-limited input within the limits of the selected IC and every connected component.
@@ -129,16 +131,17 @@ After assembly, use a current-limited DC bench supply and follow a controlled te
 - Increase the load gradually while measuring output voltage and current.
 - Monitor the regulator, diode, inductor, capacitors, and connectors for excessive temperature.
 - Use an oscilloscope to measure output ripple and switching behaviour; calculate efficiency only from measured input and output power.
-No measured output, ripple, efficiency, or thermal result is claimed by this README. Add test conditions and instrument readings when hardware validation has been completed.
-Design cautions
+
+No measured output, ripple, efficiency, or thermal result is claimed by this README.
+
+## Design cautions
+
 - Do not infer the board's output voltage from the LM2596 family name. Confirm whether the fitted device is a fixed-output or adjustable variant.
 - Do not treat the IC's 3 A rating as the PCB's guaranteed continuous current. Check inductor saturation/current rating, diode current and reverse-voltage ratings, capacitor ripple capability, copper width/thickness, connectors, and thermal conditions.
 - A 1206 footprint describes package size, not capacitor performance. Check capacitance, voltage rating, dielectric, tolerance, DC-bias derating, and ripple/ESR requirements against the circuit and datasheets.
 - Observe capacitor polarity where polarized parts are used.
 - This is a low-voltage DC power-electronics project. Do not connect it directly to mains electricity.
-References
-- Texas Instruments, LM2596 SIMPLE SWITCHER Power Converter, 150-kHz, 3-A Step-Down Voltage Regulator datasheet (Rev. G).
-- Project repository.
-Author
-Repository owner: AsadUllahMuhammad2008
+
+## Author
+Repository owner: [Asad Ullah Muhammad](https://github.com/AsadUllahMuhammad2008)
 Project status: KiCad design and manufacturing documentation repository. Fabrication and electrical bench-test status should be updated when confirmed.
