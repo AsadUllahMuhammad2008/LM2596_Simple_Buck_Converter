@@ -9,7 +9,7 @@ This repository brings together the converter design files, supporting documenta
 
 ## Project report
 
-The full project report is available here: [LM2596 Buck Converter Project Report (PDF)](Documentation/LM2596_Buck_Converter_Project_Report.pdf). It explains the converter operation, PCB workflow, verification scope, manufacturing checks, and recommended hardware validation.
+The full project report is available here: [LM2596 Buck Converter Project Report (PDF)](Documentat). It explains the converter operation, PCB workflow, verification scope, manufacturing checks, and recommended hardware validation.
 
 ## Project overview
 A buck converter reduces a DC input voltage to a lower DC output voltage by rapidly switching the regulator's internal power switch. An inductor, catch diode, and capacitors transfer and smooth energy, while the feedback network controls the output voltage.
