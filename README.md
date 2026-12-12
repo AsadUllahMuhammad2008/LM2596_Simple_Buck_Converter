@@ -29,30 +29,78 @@ flowchart LR
 |------|-------------|
 |Project  |  LM2596 Simple Buck Converter|
 |Converter topology  |  Non-isolated DC-DC step-down (buck)|
-|Main regulator  |  LM2596 family; confirm the exact suffix/package from the schematic or BOM|
+|Main regulator  |  LM2596 family|
 |Design software  |  KiCad|
 |PCB design  |  Schematic capture and PCB layout|
 |Capacitor footprint note  |  1206 SMD capacitor footprints were used in the design; verify each part's value, voltage rating, dielectric, and effective capacitance under DC bias|
 |Supporting outputs  |  Design/verification documentation and Gerber-related manufacturing files|
 
 ## LM2596 family reference data
-The Texas Instruments LM2596 datasheet describes a 150 kHz fixed-frequency regulator family with a 3 A output-current rating and an input-voltage range up to 40 V. The family includes fixed-output and adjustable versions; the adjustable version is specified for 1.2 V to 37 V. These are device-family specifications, not a guarantee that this PCB can operate at every point in those ranges. The selected IC variant, diode, inductor, capacitors, copper, connector, cooling, and layout determine the usable board limits.
-How the converter works
-1. Switch ON: The LM2596 internal switch connects the input to the switching node. Inductor current rises and energy is delivered to the load and output capacitor.
-2. Switch OFF: The inductor current continues through the catch-diode path. The inductor releases stored energy to the load.
-3. Output filtering: The inductor and output capacitor reduce switching ripple and provide a smoother DC output.
-4. Feedback regulation: The feedback input monitors the output (directly or through a divider, depending on the IC variant) and adjusts switching operation to regulate the voltage.
+
+The Texas Instruments LM2596 datasheet describes a 150 kHz fixed-frequency regulator family with a 3 A output-current rating and an input-voltage range up to 40 V. The family includes fixed-output and adjustable versions; the adjustable version is specified for 1.2 V to 37 V. These are **device-family specifications**, not a guarantee that this PCB can operate at every point in those ranges. The selected IC variant, diode, inductor, capacitors, copper, connector, cooling, and layout determine the usable board limits.
+
+## How the converter works
+
+**1. Switch ON:** The LM2596 internal switch connects the input to the switching node. Inductor current rises and energy is delivered to the load and output capacitor.
+
+**2. Switch OFF:** The inductor current continues through the catch-diode path. The inductor releases stored energy to the load.
+
+**3. Output filtering:** The inductor and output capacitor reduce switching ripple and provide a smoother DC output.
+
+**4. Feedback regulation:** The feedback input monitors the output (directly or through a divider, depending on the IC variant) and adjusts switching operation to regulate the voltage.
+
 For an ideal buck converter operating in continuous-conduction mode, the approximate duty ratio is:
-\[
-D \approx \frac{V_{OUT}}{V_{IN}}
-\]
+
+D = Vout / Vin
+
 This ideal relationship is useful for understanding the topology. Real component drops, switching losses, ripple, load current, and control limits affect the actual output.
-Repository structure
+
+## Repository structure
+```
 LM2596_Simple_Buck_Converter/
 ├── Documentation/   # Project report and supporting design/verification documents
+|    ├── Reports
+|    |    ├── DRC.rpt
+|    |    ├── ERC.rpt
+|    |    ├── Gerber_report.txt
+|    |    ├── Schematic_report.txt
+|    |    ├── simple buck converter.rpt
+|    |    ├── simple buck converter_report(Board_Statistic).txt
+|    |    └── simple buck converter_report(Drill_Hole).txt
+|    ├── Schematic
+|    |    └── simple buck converter.pdf
+|    ├── Simple_Buck_Converter_3DView.png
+|    ├── Simple_Buck_Converter_3D_FrontView.png
+|    ├── Simple_Buck_Converter_Gerber_View.png
+|    ├── Simple_Buck_Converter_PCB_Editor_Diagram.png
+|    └── Simple_Buck_Converter_Schematic_Diagram.png
 ├── KiCad/            # Native KiCad project, schematic, and PCB design files
+|    ├── simple buck converter.kicad_pcb
+|    ├── simple buck converter.kicad_prl
+|    ├── simple buck converter.kicad_pro
+|    ├── simple buck converter.kicad_sch
+|    └── simple buck converter.wbk
 ├── Manufacturing/    # Fabrication exports such as Gerber and drill files
+|    ├── Assembly
+|    |    └── simple buck converter-all.pos
+|    ├── BOM
+|    |    └── simple buck converter.csv
+|    ├── Drill
+|    |    ├── simple buck converter-NPTH.drl
+|    |    └── simple buck converter-PTH.drl
+|    └── Gerber
+|    |    ├── simple buck converter-B_Cu.gbr
+|    |    ├── simple buck converter-B_Mask.gbr
+|    |    ├── simple buck converter-B_Paste.gbr
+|    |    ├── simple buck converter-B_Silkscreen.gbr
+|    |    ├── simple buck converter-Edge_Cuts.gbr
+|    |    ├── simple buck converter-F_Cu.gbr
+|    |    ├── simple buck converter-F_Mask.gbr
+|    |    ├── simple buck converter-F_Paste.gbr
+|    |    ├── simple buck converter-F_Silkscreen.gbr
+|    |    └── simple buck converter-job.gbrjob
 └── README.md
+```
 The exact filenames and subfolders may evolve as the project is updated. Open the native KiCad project from the KiCad/ directory when editing the design.
 Design and verification workflow
 1. Open the KiCad project and inspect the schematic and selected component variants.
