@@ -1,0 +1,58 @@
+PCB statistics report
+=====================
+- Date: Sat 12 Dec 2026 02:23:42 PM PKT
+- Project: simple buck converter
+- Board name: simple buck converter
+
+Board
+-----
+- Width: 29.9500 mm
+- Height: 37.2750 mm
+- Area: 1108.647 mm²
+- Front copper area: 228.896 mm²
+- Back copper area: 63.617 mm²
+- Min track clearance: 0.3071 mm
+- Min track width: 0.2000 mm
+- Min drill diameter: 0.3000 mm
+- Board stackup thickness: 1.6000 mm
+
+- Front footprint area: 527.83 mm²
+- Back footprint area: 62.379 mm²
+- Front component density: 47.61 %
+- Back component density: 5.63 %
+Pads
+----
+- Through hole: 10
+- SMD: 18
+- Connector: 0
+- NPTH: 4
+- Castellated: 0
+- Press-fit: 0
+
+Vias
+----
+- Through vias: 10
+- Blind vias: 0
+- Buried vias: 0
+- Micro vias: 0
+
+Components
+----------
+
+|              | Front Side | Back Side | Total |
+|--------------|------------|-----------|-------|
+|THT:          |          5 |         0 |     5 |
+|SMD:          |          5 |         0 |     5 |
+|Unspecified:  |          0 |         0 |     0 |
+|Total:        |         10 |         0 |    10 |
+
+Drill holes
+-----------
+
+| Count | Shape |    X Size |    Y Size | Plated | Via/Pad | Start Layer | Stop Layer |
+|-------|-------|-----------|-----------|--------|---------|-------------|------------|
+|    10 | Round | 0.3000 mm | 0.3000 mm |    PTH |     Via |        F.Cu |       B.Cu |
+|     4 | Round | 0.8000 mm | 0.8000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
+|     4 | Round | 1.1000 mm | 1.1000 mm |   NPTH |     Pad |        F.Cu |       B.Cu |
+|     4 | Round | 1.1000 mm | 1.1000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
+|     2 | Round | 1.6000 mm | 1.6000 mm |    PTH |     Pad |        F.Cu |       B.Cu |

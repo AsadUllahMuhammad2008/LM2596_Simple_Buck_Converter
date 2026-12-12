@@ -1,0 +1,3 @@
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter.pdf'.
+
+Info: Done.

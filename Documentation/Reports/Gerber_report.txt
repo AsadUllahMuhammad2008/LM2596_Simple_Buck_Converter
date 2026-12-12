@@ -1,0 +1,11 @@
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-F_Cu.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-B_Cu.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-F_Paste.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-B_Paste.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-F_Silkscreen.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-B_Silkscreen.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-F_Mask.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-B_Mask.gbr'.
+Plotted to '/home/muhammad/kicad/simple buck converter/simple buck converter-Edge_Cuts.gbr'.
+Created Gerber job file '/home/muhammad/kicad/simple buck converter/simple buck converter-job.gbrjob'.
+Info: Done.
