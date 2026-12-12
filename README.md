@@ -42,29 +42,47 @@ LM2596_Simple_Buck_Converter/
 └── README.md        # Project overview and usage notes
 ```
 
-How the converter works
-1. Input stage: The DC source feeds the converter. The input capacitor helps supply the pulsed current drawn by the switching stage and reduces input-voltage ripple.
-2. Switching stage: The LM2596's internal power switch periodically connects the input to the switching node. The device operates at a nominal fixed switching frequency of 150 kHz.
-3. Freewheeling path: When the internal switch turns off, the inductor current continues through the external catch diode.
-4. Output filter: The inductor and output capacitor smooth the switched waveform to produce a lower DC output.
-5. Feedback regulation: The feedback pin monitors the output. The controller adjusts its switching duty cycle to regulate the output voltage. The feedback arrangement depends on whether the fitted device is a fixed-output or adjustable variant.
+## How the converter works
+
+**1. Input stage:** The DC source feeds the converter. The input capacitor helps supply the pulsed current drawn by the switching stage and reduces input-voltage ripple.
+
+**2. Switching stage:** The LM2596's internal power switch periodically connects the input to the switching node. The device operates at a nominal fixed switching frequency of 150 kHz.
+
+**3. Freewheeling path:** When the internal switch turns off, the inductor current continues through the external catch diode.
+
+**4. Output filter:** The inductor and output capacitor smooth the switched waveform to produce a lower DC output.
+
+**5. Feedback regulation:** The feedback pin monitors the output. The controller adjusts its switching duty cycle to regulate the output voltage. The feedback arrangement depends on whether the fitted device is a fixed-output or adjustable variant.
+
 For an ideal buck converter operating in continuous conduction mode, the first-order relationship is:
-Vout / Vin approximately equals D
+
+**Vout / Vin approximately equals D**
+
 where D is the switch duty cycle. Real performance also depends on losses, load current, inductor ripple, diode drop, switching behavior, component tolerances, and thermal conditions.
-LM2596 reference characteristics
+
+## LM2596 reference characteristics
+
 The Texas Instruments LM2596 datasheet describes the device family as a 150-kHz, 3-A step-down switching regulator. The datasheet lists fixed 3.3-V, 5-V, and 12-V versions as well as an adjustable version; it also lists an input range up to 40 V and an adjustable output range of approximately 1.2 V to 37 V.
 
-These are IC-family datasheet characteristics, not a guarantee that this PCB can operate at every listed voltage or deliver 3 A. Board-level performance is constrained by the exact part fitted, diode and inductor ratings, capacitor ratings, PCB copper, thermal design, layout, connectors, and operating conditions.
+These are **IC-family datasheet characteristics,** not a guarantee that this PCB can operate at every listed voltage or deliver 3 A. Board-level performance is constrained by the exact part fitted, diode and inductor ratings, capacitor ratings, PCB copper, thermal design, layout, connectors, and operating conditions.
 
-Reference: Texas Instruments - LM2596 datasheet
-Design files and tools
-- EDA tool: KiCad.
-- Schematic: Open the .kicad_sch file in the KiCad/ folder.
-- PCB layout: Open the .kicad_pcb file in the KiCad/ folder.
-- Project settings: Open the .kicad_pro file when provided.
-- Manufacturing outputs: Review the files in Manufacturing/. Confirm that Gerber and drill files are present and correspond to the latest PCB revision before ordering boards.
+**Reference:** https://www.ti.com/lit/ds/symlink/lm2596.pdf
+
+## Design files and tools
+
+**- EDA tool:** KiCad.
+
+**- Schematic:** Open the .kicad_sch file in the KiCad/ folder.
+
+**- PCB layout:** Open the .kicad_pcb file in the KiCad/ folder.
+
+**- Project settings:** Open the .kicad_pro file when provided.
+
+**- Manufacturing outputs:** Review the files in Manufacturing/. Confirm that Gerber and drill files are present and correspond to the latest PCB revision before ordering boards.
+
 Filenames may vary by revision. Open the project from its native KiCad project file where available so that the schematic, PCB, symbol libraries, and footprint libraries remain associated correctly.
-Component selection checklist
+
+## Component selection checklist
 Before ordering components or fabricating the PCB, confirm the actual BOM and verify:
 Item	What to verify
 LM2596	Exact suffix (fixed or adjustable), package, pinout, and genuine device source
