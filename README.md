@@ -144,4 +144,4 @@ No measured output, ripple, efficiency, or thermal result is claimed by this REA
 
 ## Author
 Repository owner: [Asad Ullah Muhammad](https://github.com/AsadUllahMuhammad2008)
-Project status: KiCad design and manufacturing documentation repository. Fabrication and electrical bench-test status should be updated when confirmed.
+
